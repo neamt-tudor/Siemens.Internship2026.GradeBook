@@ -1,4 +1,13 @@
+using Siemens.Internship2026.GradeBook.Interfaces;
+using Siemens.Internship2026.GradeBook.Repositories;
+using Siemens.Internship2026.GradeBook.Services;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddHttpClient<IGradeRepository, GradeRepository>();
+
+builder.Services.AddScoped<IGradeRepository, GradeRepository>();
+builder.Services.AddScoped<IGradeService, GradeService>();
 
 builder.Services.AddControllers();
 
